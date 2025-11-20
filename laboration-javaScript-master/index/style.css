@@ -1,0 +1,465 @@
+/* ============================================================
+   CSS ÖVERSIKT / INNEHÅLLSFÖRTECKNING
+   ------------------------------------------------------------
+   1. Typsnitt
+       1.1 @font-face
+   2. Globala inställningar
+       2.1 Universalselector (*)
+       2.2 Body
+   3. Header / Hero
+       3.1 Header-behållare
+       3.2 Header overlay (::before)
+   4. Meny och varukorg
+       4.1 Menybehållare (#menu)
+       4.2 Varukorgsikon (#cart)
+       4.3 Bilder i headern
+       4.4 Hamburgermeny-länkar
+       4.5 Hover-effekt på länkar
+       4.6 Logotyp (#logo)
+       4.7 Menylänkar (.menuLink)
+       4.8 Hamburgermeny (stängd)
+       4.9 Hamburgermeny (aktiv)
+       4.10 Hamburgerknapp
+   5. Overlay-knappar (kategori-knappar i hero)
+       5.1 Grid-behållare
+       5.2 Individuella knappar
+       5.3 Hover-effekt
+   6. Main-innehåll
+       6.1 Main
+       6.2 Om-oss-sektion
+           6.2.1 Titel
+           6.2.2 Brödtext
+       6.3 Jul-REA-sektion
+           6.3.1 Container
+           6.3.2 Bild
+           6.3.3 REA-titel
+           6.3.4 Undertext
+   7. Footer
+       7.1 Footer-botten
+   8. Responsiv design
+       8.1 Media query (min-width: 980px)
+   ============================================================ */
+
+/* ============================================================
+   1. Typsnitt
+   ============================================================ */
+
+/* 1.1 Importerar eget typsnitt */
+@font-face {
+    font-family: AlanSans;
+    src: url(/fonts/AlanSans-Regular.ttf) format('truetype');
+}
+
+/* ============================================================
+   2. Globala inställningar
+   ============================================================ */
+
+/* 2.1 Grundreset + standardfont */
+* {
+    padding: 0;
+    margin: 0;
+    font-family: AlanSans, Arial, sans-serif;
+    font-size: 1rem;
+    color: #080f25;
+}
+
+/* 2.2 Gör att footern alltid hamnar längst ner */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   3. Header / Hero
+   ============================================================ */
+
+/* 3.1 Huvudcontainer med hero-bild */
+header {
+    position: relative;
+    background-color: #8b7566;
+    display: flex;
+    justify-content: space-between;
+    background-image: url(/images/hero2.jpg);
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 30rem;
+}
+
+/* 3.2 Transparent overlay över hero-bilden */
+header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.5);
+    z-index: 1;
+}
+
+/* ============================================================
+   4. Meny och varukorg
+   ============================================================ */
+
+/* 4.1 Container för hamburgermeny + varukorg */
+#menu {
+    display: flex;
+}
+
+/* 4.2 Varukorgsikon */
+#cart {
+    height: 1.5rem;
+    padding-top: 1.2rem;
+}
+
+/* 4.3 Allmän stil för bilder i headern */
+header img {
+    display: flex;
+    height: 30px;
+    padding: 0.5rem 1rem;
+    position: relative;
+    z-index: 20;
+    cursor: pointer;
+}
+
+/* 4.4 Länkar i hamburgermenyn */
+header .hamburgerMenu li a {
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* 4.5 Hover-animation */
+header .hamburgerMenu li a:hover {
+    transform: translateY(-3px);
+}
+
+/* 4.6 Logotypens storlek */
+#logo {
+    height: 3rem;
+}
+
+/* 4.7 Menypunkter */
+.menuLink {
+    list-style: none;
+    padding: 1rem;
+}
+
+/* 4.8 Dold hamburgermeny (default) */
+header .hamburgerMenu {
+    position: fixed;
+    top: 0%;
+    left: 0;
+    transform: translateX(100%);
+    width: 100%;
+    height: calc(100vh);
+    transition: 500ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: #8b7566;
+    z-index: 10;
+    list-style: none;
+}
+
+/* 4.9 Synlig hamburgermeny */
+header .hamburgerMenu.active {
+    transform: translateX(0);
+}
+
+/* 4.10 Knappen som öppnar/stänger menyn */
+#hamburgerBtn {
+    background: transparent;
+    border: none;
+    padding-top: 0.5rem;
+}
+
+/* ============================================================
+   5. Overlay-knappar (kategori-knappar i hero)
+   ============================================================ */
+
+header h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    z-index: 2;
+}
+
+/* 5.1 Grid-behållare */
+.hero-buttons {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 90%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* 5.2 Individuella knappar */
+.hero-buttons .category-btn {
+    padding: 12px;
+    background-color: rgba(8, 15, 37, 0.85);
+    color: #8b7566;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.1s;
+    text-align: center;
+}
+
+/* 5.3 Hover-effekt */
+.hero-buttons .category-btn:hover {
+    background-color: rgba(8, 15, 37, 1);
+}
+
+/* ============================================================
+   6. Main-innehåll
+   ============================================================ */
+
+/* 6.1 Fyller ut mellan header och footer */
+main {
+    flex: 1;
+}
+
+/* -------------------- 6.2 Om-oss-sektion -------------------- */
+
+/* Behållare */
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 6.2.1 Titel */
+.about-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+/* 6.2.2 Text */
+.about-text {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin: 1rem auto;
+    text-align: center;
+    max-width: 400px;
+}
+
+/* -------------------- 6.3 Jul-REA -------------------- */
+
+/* 6.3.1 Container för bild + text */
+.rea-bild {
+    position: relative;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* 6.3.2 Bilden */
+.rea-bild img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+/* 6.3.3 Titel (mobil) */
+.jul-rea {
+    position: static;
+    text-align: center;
+    color: black;
+    margin: 1.5rem 0 0.3rem 0;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* 6.3.4 Undertext (mobil) */
+.image-text {
+    position: static;
+    text-align: center;
+    color: black;
+    font-size: 1rem;
+    margin: 1.5rem 0 2rem 0;
+}
+
+#addProduct {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 40px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    max-width: 500px;
+    background-color: #f9f9f9;
+}
+
+#addProduct form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+#addProduct input,
+#addProduct button {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#addProduct button {
+    cursor: pointer;
+    background-color: #333;
+    color: white;
+    border: none;
+}
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.product {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+#productListSection h2 {
+    text-align: center;
+    margin-bottom: 20px; /* lite avstånd ner till produktlistan */
+}
+
+
+.product img {
+    max-width: 100%;
+    border-radius: 5px;
+}
+
+.product .price {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.product button.delete-btn {
+    margin-top: 10px;
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+
+/* ============================================================
+   7. Footer
+   ============================================================ */
+
+footer {
+    padding: 2rem;
+    background-color: #8b7566;
+    text-align: center;
+}
+
+#socialMedia img {
+    width: 2rem;
+}
+
+/* ============================================================
+   8. Responsiv design
+   ============================================================ */
+
+@media (min-width: 980px) {
+    /* Större hero-sektion */
+    header {
+        height: 40rem;
+    }
+
+    header img {
+        height: 2rem;
+    }
+
+    /* Menyn placeras i högerkant på desktop */
+    header .menu,
+    header .hamburgerMenu {
+        top: 0px;
+        height: 100vh;
+        left: 80%;
+        width: 20%;
+    }
+
+    /* Layout för hero-knappar */
+    .hero-buttons {
+        top: 70%;
+        width: auto;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
+
+    /* Om-oss text radbredd och placering */
+    .about {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 0;
+        text-align: left;
+    }
+
+    .about-title {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .about-text {
+        font-size: 1.1rem;
+        line-height: 1.8rem;
+        max-width: 900px;
+        margin-bottom: 2rem;
+        text-align: left;
+    }
+
+    /* REA-overlay på desktop */
+    .jul-rea {
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 3rem;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+        margin: 0;
+    }
+
+    .image-text {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 1.3rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        margin: 0;
+        text-align: left;
+    }
+}

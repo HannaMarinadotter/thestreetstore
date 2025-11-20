@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="sv">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style.css" />
+        <title>The Street Store</title>
+    </head>
+
+    <body>
+        <!-- =====================================================
+             SIDHUVUD
+        ====================================================== -->
+
+        <header>
+            <!-- Logotyp som länkar till startsidan -->
+            <a href="index.html">
+                <img
+                    id="logo"
+                    src="/images/logo.png"
+                    alt="The Street Store – länk till startsidan"
+                />
+            </a>
+
+            <h1>The Street Store</h1>
+
+            <!-- Desktop-knappar för kategorier -->
+            <nav class="hero-buttons">
+                <a
+                    href="/products/products.html?category=men's clothing"
+                    class="category-btn"
+                    >Men</a
+                >
+                <a
+                    href="/products/products.html?category=women's clothing"
+                    class="category-btn"
+                    >Women</a
+                >
+                <a
+                    href="/products/products.html?category=jewelery"
+                    class="category-btn"
+                    >Jewelery</a
+                >
+                <a
+                    href="/products/products.html?category=electronics"
+                    class="category-btn"
+                    >Electronics</a
+                >
+            </nav>
+
+            <!-- Sektion med varukorg + hamburgermeny -->
+            <section id="menu">
+                <!-- Varukorgsikon -->
+                <img
+                    id="cart"
+                    src="/images/shopping-bag.png"
+                    alt="Länk till varukorgen"
+                />
+
+                <!-- Mobilmeny -->
+                <nav class="hamburger-menu">
+                    <button id="hamburgerBtn">
+                        <img
+                            src="/images/hamburger.png"
+                            alt="Hamburgerikon för att öppna mobilmenyn"
+                        />
+                    </button>
+
+                    <!-- Själva mobilmenyn -->
+                    <ul class="hamburgerMenu">
+                        <li class="menuLink">
+                            <a href="/products/products.html">Products</a>
+                        </li>
+                        <li class="menuLink">
+                            <a
+                                href="/products/products.html?category=men's clothing"
+                                >Men</a
+                            >
+                        </li>
+                        <li class="menuLink">
+                            <a
+                                href="/products/products.html?category=women's clothing"
+                                >Women</a
+                            >
+                        </li>
+                        <li class="menuLink">
+                            <a href="/products/products.html?category=jewelery"
+                                >Jewelery</a
+                            >
+                        </li>
+                        <li class="menuLink">
+                            <a
+                                href="/products/products.html?category=electronics"
+                                >Electronics</a
+                            >
+                        </li>
+                    </ul>
+                </nav>
+            </section>
+        </header>
+
+        <!-- =====================================================
+             MAIN-INNEHÅLL
+        ====================================================== -->
+
+        <main>
+            <section class="about">
+                <h1 class="about-title">Om oss</h1>
+
+                <p class="about-text">
+                    Vi på The Street Store saknade en plats där man enkelt kan
+                    hitta det mesta man behöver i vardagen. Istället för att
+                    leta runt på olika sidor för kläder, accessoarer och teknik,
+                    har vi samlat allt på ett ställe.
+                </p>
+
+                <p class="about-text">
+                    Vi grundades för bara ett år sedan, men vår ambition är
+                    tydlig: att göra din vardag enklare genom att samla det du
+                    faktiskt behöver – på ett ställe.
+                </p>
+
+                <!-- Julrea-sektion -->
+                <div class="rea-bild">
+                    <img
+                        src="/images/Rea2.jpg"
+                        alt="Julrea-bild med röd bakgrund för kampanj på The Street Store"
+                    />
+                    <h2 class="jul-rea">Julrea</h2>
+                    <p class="image-text">
+                        Utvalda produkter till bättre pris – perfekt för julens
+                        gåvor.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Formulär för ny produkt -->
+<section id="addProduct">
+    <h2>Lägg till ny produkt</h2>
+    <form id="productForm">
+        <input type="text" id="title" placeholder="Titel" required />
+        <input type="text" id="description" placeholder="Beskrivning" required />
+        <input type="number" id="price" placeholder="Pris" step="0.01" required />
+        <input type="url" id="image" placeholder="Bild-URL" value="https://via.placeholder.com/150" required />
+        <button type="submit">Lägg till produkt</button>
+    </form>
+</section>
+
+<!-- Sektion för produktlista -->
+<section id="productListSection">
+    <h2>Produkter</h2>
+    <div id="productList" class="product-grid">
+        <!-- Dynamiska produkter kommer hit -->
+    </div>
+</section>
+
+        </main>
+
+        <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+
+        <footer>
+            <p>© 2025 The Street Store</p>
+
+            <!-- Sociala medier -->
+            <section id="socialMedia">
+                <a href="#">
+                    <img src="/images/insta-icon.png" alt="Instagram-ikon" />
+                </a>
+                <a href="#">
+                    <img src="/images/fb-icon.png" alt="Facebook-ikon" />
+                </a>
+            </section>
+
+            <!-- Kontaktinformation -->
+            <section id="contact">
+                <h1>Kontakta oss</h1>
+                <p>010-144 444</p>
+                <p>contact@thestreetstore</p>
+            </section>
+        </footer>
+
+        <script src="index.js"></script>
+    </body>
+</html>
