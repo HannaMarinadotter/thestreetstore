@@ -15,8 +15,6 @@
 // ============================================================
 
 // 1.1 Hämta element
-// Container som innehåller hamburgerknappen och menyn
-const hamburger = document.querySelector('.hamburger-menu')
 
 // Själva menyn som ska visas/döljas
 const menu = document.querySelector('.hamburgerMenu')
@@ -25,17 +23,17 @@ const menu = document.querySelector('.hamburgerMenu')
 const button = document.querySelector('#hamburgerBtn')
 
 // 1.2 Visa/dölj meny vid klick på hamburgerknappen
-// När användaren klickar på hamburgermenyn växlar vi klassen "active"
-// Denna klass används i CSS för att animera menyn in/ut
-hamburger.addEventListener('click', () => {
+// När användaren klickar på knappen växlar vi klassen "active"
+// CSS använder denna klass för att animera menyn in/ut
+button.addEventListener('click', (event) => {
+    event.stopPropagation() // Förhindrar att klicket bubblar upp och stänger menyn direkt
     menu.classList.toggle('active')
 })
 
 // 1.3 Stäng meny vid klick utanför
-// Om användaren klickar någonstans på sidan utanför menyn → stäng menyn
+// Om menyn är öppen och användaren klickar någon annanstans → stäng menyn
 document.addEventListener('click', (event) => {
     if (menu.classList.contains('active')) {
-        // Endast om menyn är öppen
         // Klicket är inte på menyn och inte på hamburgerknappen
         if (!menu.contains(event.target) && !button.contains(event.target)) {
             menu.classList.remove('active')
@@ -55,42 +53,3 @@ const cart = document.querySelector('#cart')
 cart.addEventListener('click', () => {
     alert('Du har inget i din varukorg!')
 })
-
-const productForm = document.querySelector('#productForm');
-const productList = document.querySelector('#productList');
-
-productForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const title = document.querySelector('#title').value;
-    const description = document.querySelector('#description').value;
-    const price = document.querySelector('#price').value;
-    const image = document.querySelector('#image').value;
-
-    // Skapa produktkort
-    const productDiv = document.createElement('div');
-    productDiv.classList.add('product');
-    productDiv.innerHTML = `
-        <img src="${image}" alt="${title}" />
-        <h2>${title}</h2>
-        <p>${description}</p>
-        <p class="price">${price} kr</p>
-    `;
-
-    // Skapa delete-knapp
-    const deleteBtn = document.createElement('button');
-    deleteBtn.textContent = 'Ta bort';
-    deleteBtn.classList.add('delete-btn');
-    productDiv.appendChild(deleteBtn);
-
-    // Event för delete
-    deleteBtn.addEventListener('click', () => {
-        productDiv.remove();
-    });
-
-    // Lägg till produkt på sidan
-    productList.appendChild(productDiv);
-
-    // Rensa formuläret
-    productForm.reset();
-});

@@ -5,29 +5,29 @@
 // 2. HANTERA VARUKORGS-IKON
 // 3. LADDA OCH VISA KATEGORIER
 // 4. LADDA OCH VISA PRODUKTER
-// 5. LÄS URL-PARAMETRAR
-// 6. STARTA SIDAN
+// 5. HÄMTA API-BILDER FÖR NYA PRODUKTER
+// 6. LÄS URL-PARAMETRAR
+// 7. STARTA SIDAN
+// 8. LÄGG TILL NY PRODUKT VIA FORMULÄR
 // ============================================================
 
 // ============================================================
 // 1. HANTERA HAMBURGERMENY
 // ============================================================
 
-// Hämta element: container och meny
-const hamburger = document.querySelector('.hamburger-menu')
-const menu = document.querySelector('.hamburgerMenu')
-const button = document.querySelector('#hamburgerBtn')
+// Hämta element
+const menu = document.querySelector('.hamburgerMenu') // Själva menyn
+const button = document.querySelector('#hamburgerBtn') // Hamburgerknappen
 
-// Visa/dölj menyn vid klick på hamburgermenyn
-hamburger.addEventListener('click', () => {
+// Visa/dölj menyn vid klick
+button.addEventListener('click', (event) => {
+    event.stopPropagation() // Förhindrar att klicket stänger menyn direkt
     menu.classList.toggle('active')
 })
 
-// Stäng menyn om användaren klickar utanför menyn
+// Stäng menyn vid klick utanför
 document.addEventListener('click', (event) => {
-    // Kontrollera om menyn är öppen
     if (menu.classList.contains('active')) {
-        // Klicket är inte på menyn eller hamburgerknappen → stäng menyn
         if (!menu.contains(event.target) && !button.contains(event.target)) {
             menu.classList.remove('active')
         }
@@ -40,7 +40,7 @@ document.addEventListener('click', (event) => {
 
 const cart = document.querySelector('#cart')
 
-// Visa ett meddelande när användaren klickar på varukorgen
+// Temporär alert vid klick på varukorg
 cart.addEventListener('click', () => {
     alert('Du har inget i din varukorg!')
 })
@@ -53,23 +53,26 @@ async function loadCategories() {
     const container = document.getElementById('categoryButtons')
 
     try {
-        // Hämta kategorier från API
         const response = await fetch(
             'https://fakestoreapi.com/products/categories'
         )
         const categories = await response.json()
 
-        // Skapa knapp för "Alla" produkter
+        // Skapa "Alla"-knapp
         const allButton = document.createElement('button')
         allButton.textContent = 'Alla'
-        allButton.addEventListener('click', () => loadProducts())
+        allButton.addEventListener('click', () => {
+            loadProducts()
+        })
         container.appendChild(allButton)
 
-        // Skapa knapp för varje kategori
+        // Skapa en knapp för varje kategori
         categories.forEach((category) => {
             const button = document.createElement('button')
             button.textContent = category
-            button.addEventListener('click', () => loadProducts(category))
+            button.addEventListener('click', () => {
+                loadProducts(category)
+            })
             container.appendChild(button)
         })
     } catch (error) {
@@ -83,14 +86,11 @@ async function loadCategories() {
 
 async function loadProducts(category = '') {
     const container = document.getElementById('products')
-
-    // Visa laddningsmeddelande
     container.innerHTML = '<p>Laddar produkter...</p>'
 
     try {
         let url = 'https://fakestoreapi.com/products'
 
-        // Använd kategori-URL om en kategori är vald
         if (category && category !== 'Alla') {
             url = `https://fakestoreapi.com/products/category/${encodeURIComponent(
                 category
@@ -100,10 +100,8 @@ async function loadProducts(category = '') {
         const response = await fetch(url)
         const products = await response.json()
 
-        // Rensa container
-        container.innerHTML = ''
+        container.innerHTML = '' // Töm tidigare produkter
 
-        // Skapa HTML för varje produkt
         products.forEach((product) => {
             const div = document.createElement('div')
             div.className = 'product'
@@ -112,7 +110,7 @@ async function loadProducts(category = '') {
                 <img src="${product.image}" alt="${product.title}">
                 <h2>${product.title}</h2>
                 <p>${product.description}</p>
-                <div class="price">${product.price.toFixed(2)} USD</div>
+                <div class="price">${product.price.toFixed(2)} kr</div>
             `
 
             container.appendChild(div)
@@ -124,15 +122,132 @@ async function loadProducts(category = '') {
 }
 
 // ============================================================
-// 5. LÄS URL-PARAMETRAR
+// 5. HÄMTA API-BILDER FÖR NYA PRODUKTER
+// ============================================================
+
+let apiImages = []
+
+async function loadApiImages() {
+    const response = await fetch('https://fakestoreapi.com/products')
+    const products = await response.json()
+
+    apiImages = products
+
+    const imageSelect = document.querySelector('#imageSelect')
+
+    products.forEach((p) => {
+        const option = document.createElement('option')
+        option.value = p.image
+        option.textContent = p.title
+        imageSelect.appendChild(option)
+    })
+}
+
+// ============================================================
+// 6. LÄS URL-PARAMETRAR
 // ============================================================
 
 const urlParams = new URLSearchParams(window.location.search)
 const category = urlParams.get('category')
 
 // ============================================================
-// 6. STARTA SIDAN: LADDA KATEGORIER + PRODUKTER
+// 7. STARTA SIDAN
+// ------------------------------------------------------------
+// Laddar kategori från URL-parametern om den finns,
+// annars visas alla produkter.
 // ============================================================
 
 loadCategories()
-loadProducts(category)
+loadProducts(category || '')
+loadApiImages()
+
+// ============================================================
+// 8. LÄGG TILL NY PRODUKT VIA FORMULÄR
+// ============================================================
+
+
+const productForm = document.querySelector('#productForm')
+const productGrid = document.querySelector('#products')
+
+// Lista på fält vi vill spara i localStorage
+const formFields = ['title', 'description', 'price', 'imageSelect']
+
+// Ladda tillbaka värden från localStorage när sidan öppnas
+formFields.forEach((id) => {
+    const savedValue = localStorage.getItem(id)
+    if (savedValue) {
+        document.querySelector('#' + id).value = savedValue
+    }
+})
+
+// Spara värden i localStorage när användaren skriver i fälten
+formFields.forEach((id) => {
+    const input = document.querySelector('#' + id)
+    input.addEventListener('input', () => {
+        localStorage.setItem(id, input.value)
+    })
+})
+
+// När formuläret skickas
+productForm.addEventListener('submit', async (event) => {
+    event.preventDefault()
+
+    // Hämta värden från formulär
+    const title = document.querySelector('#title').value
+    const description = document.querySelector('#description').value
+    const price = document.querySelector('#price').value
+    const image = document.querySelector('#imageSelect').value
+
+    // Skicka POST till Fakestore API
+    const response = await fetch('https://fakestoreapi.com/products', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            title,
+            price,
+            description,
+            image,
+            category: "electronics"
+        })
+    })
+
+    const newProduct = await response.json()
+
+    // Skapa nytt produktkort
+    const productDiv = document.createElement('div')
+    productDiv.classList.add('product')
+    productDiv.dataset.id = newProduct.id // Spara API-ID
+
+    productDiv.innerHTML = `
+        <img src="${newProduct.image}" alt="${newProduct.title}">
+        <h2>${newProduct.title}</h2>
+        <p>${newProduct.description}</p>
+        <div class="price">${Number(newProduct.price).toFixed(2)} kr</div>
+    `
+
+    // Skapa "Ta bort"-knapp
+    const deleteBtn = document.createElement('button')
+    deleteBtn.textContent = 'Ta bort'
+    deleteBtn.classList.add('delete-btn')
+
+    // Ta bort produkt via DELETE
+    deleteBtn.addEventListener('click', async () => {
+        const id = productDiv.dataset.id
+
+        await fetch(`https://fakestoreapi.com/products/${id}`, {
+            method: 'DELETE'
+        })
+
+        productDiv.remove()
+    })
+
+    productDiv.appendChild(deleteBtn)
+    productGrid.appendChild(productDiv)
+
+    // Rensa sparat i localStorage
+    formFields.forEach((id) => localStorage.removeItem(id))
+
+    productForm.reset()
+})
